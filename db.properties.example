@@ -1,0 +1,28 @@
+# Copy this file to db.properties (which git ignores) and fill in your MySQL details.
+# Any key can also be set with an environment variable: LIBRARY_ + KEY in capitals, dots and dashes
+# as underscores, e.g. LIBRARY_DB_PASSWORD or LIBRARY_APP_LOAN_DAYS.
+
+db.url=jdbc:mysql://localhost:3306/library?createDatabaseIfNotExist=true&useSSL=false&allowPublicKeyRetrieval=true
+db.user=root
+db.password=your-mysql-password
+
+# Library rules
+app.loan-days=14
+app.max-active-loans=5
+
+# First librarian, created on first start if none exists.
+# Leave the password empty (recommended): a strong random one is generated and printed once.
+# A password you set must satisfy the password policy or start-up stops.
+admin.name=Head Librarian
+admin.email=admin@library.local
+admin.password=
+
+# Web portal (servlets on embedded Tomcat), started from the "Web portal" tab or with --web
+web.port=8080
+web.bind-address=127.0.0.1
+web.cookie-secure=false
+
+# Password hashing and sign-in protection
+security.pbkdf2-iterations=600000
+security.max-failed-logins=5
+security.lockout-minutes=15

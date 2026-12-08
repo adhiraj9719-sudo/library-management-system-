@@ -1,0 +1,12 @@
+target/
+db.properties
+.env
+*.log
+hs_err_pid*
+.idea/
+*.iml
+.vscode/
+.classpath
+.project
+.settings/
+.DS_Store
