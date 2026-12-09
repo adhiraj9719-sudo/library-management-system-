@@ -10,7 +10,7 @@ flowchart LR
         UI["LoginFrame, Librarian and Member dashboards"]
     end
     subgraph Web["Servlet web portal (embedded Tomcat)"]
-        F["Filters: SecurityHeaders, Auth"] --> S["12 HttpServlets"]
+        F["Filters: SecurityHeaders, Auth"] --> S["13 HttpServlets"]
     end
     UI --> SVC
     S --> SVC
@@ -118,7 +118,7 @@ JUnit 5 with three layers:
 |---|---|---|
 | Unit | `PasswordPolicyTest`, `PasswordHasherTest`, `LoginAttemptTrackerTest`, `CsvAndJsonTest`, `HtmlTest`, `AppConfigTest`, `UiComponentsTest` | nothing |
 | Service (in-memory fake DAOs) | `AuthServiceTest`, `LibraryServiceTest`, `DueDateNotifierTest` | nothing |
-| Integration | `JdbcIntegrationTest` (real SQL, transactions, constraints, a 8-thread race for the last copy), `WebIntegrationTest` (real HTTP against embedded Tomcat) | in-memory H2 + Tomcat, started by the tests |
+| Integration | `JdbcIntegrationTest` (real SQL, transactions, constraints, an 8-thread race for the last copy), `WebIntegrationTest` (real HTTP against embedded Tomcat) | in-memory H2 + Tomcat, started by the tests |
 
 ```bash
 mvn test      # run the tests
