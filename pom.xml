@@ -60,7 +60,7 @@
       <plugin>
         <groupId>org.apache.maven.plugins</groupId>
         <artifactId>maven-surefire-plugin</artifactId>
-        <version>3.2.5</version>
+        <version>3.6.1</version>
         <configuration>
           <!-- Headless: the GUI building blocks are tested without a display (works on CI servers). -->
           <argLine>@{argLine} -Djava.awt.headless=true</argLine>
