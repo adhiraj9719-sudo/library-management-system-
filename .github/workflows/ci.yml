@@ -31,21 +31,21 @@ jobs:
         run: mvn -B verify
       - name: Upload test reports
         if: always()
-        uses: actions/upload-artifact@v4
+        uses: actions/upload-artifact@v7
         with:
           name: surefire-reports-java-${{ matrix.java }}
           path: target/surefire-reports/
           if-no-files-found: ignore
       - name: Upload coverage report
         if: always() && matrix.java == '17'
-        uses: actions/upload-artifact@v4
+        uses: actions/upload-artifact@v7
         with:
           name: jacoco-report
           path: target/site/jacoco/
           if-no-files-found: ignore
       - name: Upload runnable jar
         if: matrix.java == '17'
-        uses: actions/upload-artifact@v4
+        uses: actions/upload-artifact@v7
         with:
           name: library-management-system-jar
           path: target/library-management-system-*.jar
